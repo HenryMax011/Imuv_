@@ -1,0 +1,40 @@
+# Apache — Hostinger / hospedagem PHP
+DirectoryIndex index.php index.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Não reescrever arquivos e pastas existentes
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # API de leads (PHP no mesmo host)
+    RewriteRule ^api/leads/?$ api/leads.php [L,QSA]
+    RewriteRule ^api/health/?$ api/health.php [L,QSA]
+
+    # Páginas de obrigado por LP (URLs distintas para tracking)
+    RewriteRule ^pagina-de-obrigado/?$ pagina-de-obrigado/index.php [L,QSA]
+    RewriteRule ^vigilancia-sanitaria/pagina-de-obrigado/?$ vigilancia-sanitaria/pagina-de-obrigado/index.php [L,QSA]
+    RewriteRule ^alvara-de-funcionamento/pagina-de-obrigado/?$ alvara-de-funcionamento/pagina-de-obrigado/index.php [L,QSA]
+
+    # BEGIN IMUV LANDINGS — site completo por URL
+    RewriteRule ^alvara-de-funcionamento/?$ alvara-de-funcionamento.php [L,QSA]
+    RewriteRule ^alvara-de-funcionamento/index\.php$ alvara-de-funcionamento.php [L,QSA]
+    RewriteRule ^vigilancia-sanitaria/?$ vigilancia-sanitaria.php [L,QSA]
+    RewriteRule ^vigilancia-sanitaria/index\.php$ vigilancia-sanitaria.php [L,QSA]
+    # END IMUV LANDINGS
+
+    # Opcional: forçar HTTPS
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=3600, must-revalidate"
+    </FilesMatch>
+    <FilesMatch "\.(svg|png|webp|jpg)$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+</IfModule>
